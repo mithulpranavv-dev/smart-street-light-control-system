@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Smart Street Light Control</title>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="/icon.svg" alt="" width="34" height="34">
+      <div>
+        <h1>Smart Street Light Control</h1>
+        <p class="sub">Monitor and control every light from one place</p>
+      </div>
+    </div>
+    <div class="head-right">
+      <div class="clock"><span id="clock">--:--</span><small>city time</small></div>
+      <input id="key" type="password" placeholder="Control key" autocomplete="off" aria-label="Control key">
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" id="stats"></section>
+
+    <section class="panel">
+      <div class="lux">
+        <div class="lux-head"><strong>Ambient light</strong><span id="luxValue">0 lux</span></div>
+        <div class="bar"><i id="luxBar"></i><b id="luxMark"></b></div>
+        <small id="luxNote"></small>
+      </div>
+      <div class="settings">
+        <label>Switch on below
+          <input type="range" id="threshold" min="50" max="2000" step="50">
+          <output id="thresholdOut"></output>
+        </label>
+        <label class="check"><input type="checkbox" id="dim"> Dim to 50% from midnight to 5 am</label>
+        <label>Clock speed
+          <select id="speed">
+            <option value="1">Real time</option>
+            <option value="10">Fast (10x)</option>
+            <option value="60">Very fast (60x)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel map-panel">
+      <h2>Map</h2>
+      <canvas id="map" width="900" height="360"></canvas>
+      <div class="legend"><span class="dot on"></span>On <span class="dot off"></span>Off <span class="dot bad"></span>Fault</div>
+    </section>
+
+    <section class="toolbar">
+      <div class="chips" id="zones"></div>
+      <div class="bulk">
+        <button data-bulk="on">All on</button>
+        <button data-bulk="off">All off</button>
+        <button data-bulk="auto">Auto</button>
+      </div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+
+    <section class="panel">
+      <h2>Activity</h2>
+      <ul class="events" id="events"></ul>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
